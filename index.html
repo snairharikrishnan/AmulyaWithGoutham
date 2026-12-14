@@ -93,7 +93,7 @@
       /* The traditional artwork is the invitation card background, not the page background. */
       background-color: #fff4df;
       background-image: linear-gradient(180deg, rgba(255, 248, 232, 0.18), rgba(255, 248, 232, 0.28)), url("traditional-background.jpg");
-      background-size: 100% 100%;
+      background-size: cover; /* Preserve the artwork proportions; crop edges instead of stretching. */
       background-position: center center;
       background-repeat: no-repeat;
       padding: clamp(54px, 9vw, 92px) clamp(20px, 6vw, 72px);
@@ -436,15 +436,35 @@
 
     @media (max-width: 600px) {
       body {
-        /* Keep the house and brass lamps recognizable on a tall phone screen. */
-        background-position: center center;
         background-attachment: scroll;
+        align-items: flex-start;
+      }
+      .page {
+        width: calc(100% - 16px);
+        margin: 8px auto;
       }
       .invitation {
-        /* Keep the complete background artwork visible inside the card on narrow screens. */
+        /* A phone-specific tall background keeps the garlands at the top and the
+           Kerala house/lamp at the bottom, without cover-cropping the artwork. */
+        background-image: linear-gradient(180deg, rgba(255, 248, 232, 0.08), rgba(255, 248, 232, 0.12)), url("traditional-background-mobile.jpg");
         background-size: 100% 100%;
-        background-position: center center;
+        background-position: center top;
+        background-repeat: no-repeat;
+        padding: 48px 16px 40px;
+        border-radius: 16px;
       }
+      .floral-corner {
+        width: 92px;
+        height: 92px;
+        opacity: 0.75;
+      }
+      h1 { font-size: clamp(32px, 9vw, 42px); }
+      .intro { font-size: 17px; margin: 12px auto 16px; }
+      .floral-divider { margin: 18px auto; }
+      .date { font-size: clamp(25px, 7vw, 32px); }
+      .countdown { gap: 5px; }
+      .unit { padding: 8px 2px 7px; }
+      .button { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
