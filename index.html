@@ -57,12 +57,8 @@
     body {
       margin: 0;
       color: var(--ink);
+      /* Keep the page outside the invitation plain; artwork belongs to the card only. */
       background-color: #f6efe4;
-      /* Traditional Kerala wedding artwork; keep the image in the same folder as index.html. */
-      background-image: linear-gradient(rgba(255, 248, 232, 0.12), rgba(255, 248, 232, 0.12)), url("traditional-background.jpg");
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
       font-family: 'Cormorant Garamond', Georgia, serif;
       line-height: 1.6;
       min-height: 100vh;
@@ -74,13 +70,12 @@
 
     /* Ambient Falling Petals Canvas */
     #petal-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 10;
+      z-index: 2;
     }
 
     .page {
@@ -95,10 +90,12 @@
       overflow: hidden;
       border: 1px solid rgba(181, 138, 67, 0.65);
       border-radius: 24px;
-      /* Translucent parchment lets the traditional house and brass lamps show through. */
-      background: linear-gradient(180deg, rgba(255, 250, 240, 0.78), rgba(255, 247, 229, 0.70));
-      -webkit-backdrop-filter: blur(2px);
-      backdrop-filter: blur(2px);
+      /* The traditional artwork is the invitation card background, not the page background. */
+      background-color: #fff4df;
+      background-image: linear-gradient(180deg, rgba(255, 248, 232, 0.18), rgba(255, 248, 232, 0.28)), url("traditional-background.jpg");
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
       padding: clamp(54px, 9vw, 92px) clamp(20px, 6vw, 72px);
       text-align: center;
       box-shadow: 
@@ -444,7 +441,9 @@
         background-attachment: scroll;
       }
       .invitation {
-        background: linear-gradient(180deg, rgba(255, 250, 240, 0.84), rgba(255, 247, 229, 0.78));
+        /* Keep the complete background artwork visible inside the card on narrow screens. */
+        background-size: 100% 100%;
+        background-position: center center;
       }
     }
 
@@ -461,9 +460,6 @@
   </style>
 </head>
 <body>
-  <!-- Floating rose, jasmine and marigold blossoms -->
-  <canvas id="petal-canvas" aria-hidden="true"></canvas>
-
   <!-- Reusable Botanical Corner SVG Definition -->
   <svg style="display: none;" aria-hidden="true">
     <defs>
@@ -543,6 +539,9 @@
 
   <main class="page">
     <article class="invitation" aria-labelledby="couple-names">
+      <!-- Falling flowers are clipped to the invitation card only. -->
+      <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
       <!-- Four Botanical Corner Arrangements -->
       <svg class="floral-corner floral-top-left" viewBox="0 0 230 230" aria-hidden="true">
         <use href="#botanical-corner"/>
@@ -698,13 +697,21 @@
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
 
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
+      const card = canvas.closest('.invitation');
+      if (!card) return;
+      let width = 0;
+      let height = 0;
+      function resizeCanvas() {
+        const rect = card.getBoundingClientRect();
+        width = canvas.width = Math.max(1, Math.round(rect.width));
+        height = canvas.height = Math.max(1, Math.round(card.scrollHeight));
+        canvas.style.height = height + 'px';
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resizeCanvas).observe(card);
+      }
 
       const flowerColors = [
         { petal: 'rgba(255, 246, 225, 0.82)', center: 'rgba(190, 139, 45, 0.9)' }, // jasmine
@@ -754,7 +761,7 @@
 
       let tick = 0;
       function animate() {
-        ctx.clearRect(0, 0, width, height);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
         tick += 0.015;
 
         for (const p of petals) {
