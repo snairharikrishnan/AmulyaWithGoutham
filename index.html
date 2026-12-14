@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b1f2b">
+  <meta name="description" content="With love and blessings, join us to celebrate the wedding of Amulya and Goutham on 26 January 2027 at Rohini, Paramekkavu Convention Centre.">
+  <meta property="og:title" content="Amulya & Goutham — Wedding Invitation">
+  <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on 26 January 2027.">
+  <title>Amulya & Goutham — Wedding Invitation</title>
+  <style>
+    :root {
+      --maroon: #6b1f2b;
+      --deep: #42151d;
+      --gold: #b58a43;
+      --gold-light: #e8d4a4;
+      --cream: #fffaf0;
+      --ink: #432b25;
+      --muted: #806a5b;
+      --white: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, rgba(232,212,164,.23), transparent 45%),
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.6;
+    }
+    .page { width: min(100% - 24px, 900px); margin: 18px auto; }
+    .invitation {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+      outline: 5px solid rgba(181,138,67,.12);
+      outline-offset: -10px;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(255,250,240,.93), rgba(255,250,240,.96)),
+        repeating-linear-gradient(45deg, #ead9b4 0 1px, transparent 1px 10px);
+      padding: clamp(30px, 7vw, 72px) clamp(18px, 6vw, 66px);
+      text-align: center;
+      box-shadow: 0 18px 60px rgba(66,21,29,.10);
+    }
+    .invitation::before, .invitation::after {
+      content: "❧";
+      position: absolute;
+      color: var(--gold);
+      font-size: clamp(52px, 9vw, 86px);
+      line-height: 1;
+      opacity: .75;
+    }
+    .invitation::before { top: 14px; left: 18px; transform: rotate(-35deg); }
+    .invitation::after { bottom: 12px; right: 18px; transform: rotate(145deg); }
+    .ornament { color: var(--gold); letter-spacing: .45em; font-size: 22px; }
+    .eyebrow {
+      color: var(--maroon); text-transform: uppercase; letter-spacing: .22em;
+      font: 600 11px/1.7 system-ui, sans-serif; margin: 15px 0 10px;
+    }
+    h1 {
+      color: var(--maroon); font-size: clamp(42px, 10vw, 76px);
+      line-height: 1.05; font-weight: 500; margin: 8px 0;
+    }
+    .amp { color: var(--gold); font-style: italic; font-size: .72em; padding: 0 .08em; }
+    .intro { max-width: 520px; margin: 20px auto; color: var(--muted); font-size: 17px; }
+    .rule { width: 110px; height: 1px; background: var(--gold); margin: 25px auto; }
+    .date { color: var(--maroon); font-size: clamp(24px, 5vw, 36px); margin: 4px 0; }
+    .weekday { color: var(--gold); font: 600 12px system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+    .time { font: 600 15px system-ui, sans-serif; color: var(--deep); margin: 8px 0 0; }
+    .venue { font-size: 24px; color: var(--maroon); margin: 6px 0 0; }
+    .venue-sub { color: var(--muted); font-size: 15px; margin: 0 auto; max-width: 520px; }
+    .countdown-section { margin: 32px auto 25px; max-width: 590px; }
+    .countdown-title { font: 600 11px system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .unit {
+      background: rgba(232,212,164,.25); border: 1px solid rgba(181,138,67,.48);
+      border-radius: 10px; padding: 12px 4px 9px;
+    }
+    .number { display: block; font-size: clamp(25px, 6vw, 38px); color: var(--maroon); line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .label { display: block; margin-top: 6px; font: 600 9px system-ui, sans-serif; color: var(--muted); letter-spacing: .13em; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      min-height: 48px; padding: 12px 20px; border-radius: 999px;
+      text-decoration: none; font: 600 13px system-ui, sans-serif;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .primary { color: #fffaf0; background: var(--maroon); border: 1px solid var(--maroon); }
+    .secondary { color: var(--maroon); background: transparent; border: 1px solid var(--gold); }
+    .footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
+    .footer strong { color: var(--maroon); font-weight: 500; }
+    .tiny { margin-top: 24px; font: 11px system-ui, sans-serif; color: #9a887a; }
+    @media (max-width: 380px) {
+      .page { width: min(100% - 14px, 900px); margin: 10px auto; }
+      .invitation { padding-left: 14px; padding-right: 14px; }
+      .countdown { gap: 5px; }
+      .unit { padding: 10px 2px 8px; }
+      .label { letter-spacing: .07em; font-size: 8px; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <article class="invitation" aria-labelledby="couple-names">
+      <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
+      <p class="eyebrow">With the blessings of our families</p>
+      <p class="eyebrow">Joyfully invite you to celebrate the wedding of</p>
+      <h1 id="couple-names">Amulya <span class="amp">&</span><br>Goutham</h1>
+      <p class="intro">Two hearts, one beautiful journey. Your presence and blessings will make our special day even more memorable.</p>
+      <div class="rule"></div>
+      <p class="weekday">Tuesday</p>
+      <p class="date">26 January 2027</p>
+      <p class="time">Wedding muhurtham: 9:30 AM – 10:30 AM</p>
+      <div class="rule"></div>
+      <p class="eyebrow">Venue</p>
+      <p class="venue">“Rohini”</p>
+      <p class="venue-sub">Paramekkavu Convention Centre</p>
+      <section class="countdown-section" aria-label="Countdown to the wedding">
+        <p class="countdown-title" id="countdown-heading">Counting down to our special day</p>
+        <div class="countdown" aria-labelledby="countdown-heading" aria-live="off">
+          <div class="unit"><span class="number" id="days">--</span><span class="label">DAYS</span></div>
+          <div class="unit"><span class="number" id="hours">--</span><span class="label">HOURS</span></div>
+          <div class="unit"><span class="number" id="minutes">--</span><span class="label">MINUTES</span></div>
+          <div class="unit"><span class="number" id="seconds">--</span><span class="label">SECONDS</span></div>
+        </div>
+      </section>
+      <div class="actions">
+        <a class="button primary" href="https://www.google.com/maps/place/Paramekkavu+Convention+Centre/@10.5240715,76.2154434,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba7ef0013740c25:0x20b6bde57f222939!8m2!3d10.5240662!4d76.2180183!16s%2Fg%2F11zxkqj3tb?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">⌖</span> View on Google Maps
+        </a>
+        <a class="button secondary" id="calendar-link" href="#">Add to Calendar</a>
+      </div>
+      <p class="footer">We look forward to celebrating this new beginning with you.<br><strong>With love, Amulya & Goutham</strong></p>
+      <div class="ornament" aria-hidden="true">❧</div>
+      <p class="tiny">Made with love · Please join us and bless the couple</p>
+    </article>
+  </main>
+  <script>
+    // Wedding time is interpreted in India Standard Time (Asia/Kolkata, UTC+05:30).
+    // Countdown targets 9:30 AM IST, the beginning of the stated muhurtham window.
+    const weddingStart = new Date("2027-01-26T09:30:00+05:30").getTime();
+    const fields = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds")
+    };
+    const pad = n => String(n).padStart(2, "0");
+    function updateCountdown() {
+      const remaining = weddingStart - Date.now();
+      if (remaining <= 0) {
+        Object.values(fields).forEach(el => el.textContent = "00");
+        document.getElementById("countdown-heading").textContent =
+          Date.now() < new Date("2027-01-26T10:30:00+05:30").getTime()
+            ? "The wedding muhurtham is underway!"
+            : "Today we celebrate our special day!";
+        return;
+      }
+      const totalSeconds = Math.floor(remaining / 1000);
+      fields.days.textContent = Math.floor(totalSeconds / 86400);
+      fields.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+      fields.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+      fields.seconds.textContent = pad(totalSeconds % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Calendar event uses the full 9:30–10:30 AM IST time window.
+    const eventStart = "20270126T040000Z"; // 09:30 IST
+    const eventEnd = "20270126T050000Z";   // 10:30 IST
+    const title = "Wedding of Amulya & Goutham";
+    const details = "Wedding muhurtham: 9:30 AM–10:30 AM IST at “Rohini”, Paramekkavu Convention Centre.";
+    const location = "Rohini, Paramekkavu Convention Centre";
+    const calendarUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      + "&text=" + encodeURIComponent(title)
+      + "&dates=" + eventStart + "/" + eventEnd
+      + "&details=" + encodeURIComponent(details)
+      + "&location=" + encodeURIComponent(location);
+    document.getElementById("calendar-link").href = calendarUrl;
+  </script>
+</body>
+</html>
