@@ -8,142 +8,614 @@
   <meta property="og:title" content="Amulya & Goutham — Wedding Invitation">
   <meta property="og:description" content="Together with our families, we invite you to celebrate our wedding on 26 January 2027.">
   <title>Amulya & Goutham — Wedding Invitation</title>
+  
+  <!-- Elegant Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --maroon: #6b1f2b;
+      --maroon-light: #8f2d3c;
       --deep: #42151d;
       --gold: #b58a43;
+      --gold-bright: #d4af37;
       --gold-light: #e8d4a4;
+      --blush: #f7e6e4;
+      --sage: #5c7056;
       --cream: #fffaf0;
       --ink: #432b25;
-      --muted: #806a5b;
+      --muted: #7a6456;
       --white: #fffdf8;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at top, rgba(232,212,164,.23), transparent 45%),
-        var(--cream);
-      font-family: Georgia, "Times New Roman", serif;
+      background-color: #f6efe4;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(232, 212, 164, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(247, 230, 228, 0.45), transparent 45%),
+        radial-gradient(ellipse at top, rgba(181, 138, 67, 0.15), transparent 60%);
+      font-family: 'Cormorant Garamond', Georgia, serif;
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
     }
-    .page { width: min(100% - 24px, 900px); margin: 18px auto; }
+
+    /* Ambient Falling Petals Canvas */
+    #petal-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .page {
+      width: min(100% - 28px, 860px);
+      margin: 28px auto;
+      position: relative;
+      z-index: 2;
+    }
+
     .invitation {
       position: relative;
       overflow: hidden;
-      border: 1px solid var(--gold);
-      outline: 5px solid rgba(181,138,67,.12);
-      outline-offset: -10px;
-      border-radius: 18px;
-      background:
-        linear-gradient(rgba(255,250,240,.93), rgba(255,250,240,.96)),
-        repeating-linear-gradient(45deg, #ead9b4 0 1px, transparent 1px 10px);
-      padding: clamp(30px, 7vw, 72px) clamp(18px, 6vw, 66px);
+      border: 1px solid rgba(181, 138, 67, 0.65);
+      border-radius: 24px;
+      background: 
+        radial-gradient(circle at center, rgba(255, 253, 248, 0.96) 0%, rgba(255, 249, 238, 0.94) 100%),
+        repeating-linear-gradient(45deg, rgba(234, 217, 180, 0.3) 0 1px, transparent 1px 12px);
+      padding: clamp(54px, 9vw, 92px) clamp(20px, 6vw, 72px);
       text-align: center;
-      box-shadow: 0 18px 60px rgba(66,21,29,.10);
+      box-shadow: 
+        0 24px 70px rgba(66, 21, 29, 0.12),
+        0 4px 18px rgba(181, 138, 67, 0.12),
+        inset 0 0 0 8px rgba(255, 250, 240, 0.8),
+        inset 0 0 0 9px rgba(181, 138, 67, 0.35);
+      animation: cardEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .invitation::before, .invitation::after {
-      content: "❧";
+
+    @keyframes cardEntrance {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Corner Botanical SVGs */
+    .floral-corner {
       position: absolute;
-      color: var(--gold);
-      font-size: clamp(52px, 9vw, 86px);
-      line-height: 1;
-      opacity: .75;
+      width: clamp(140px, 26vw, 240px);
+      height: clamp(140px, 26vw, 240px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+      filter: drop-shadow(0 4px 8px rgba(66, 21, 29, 0.08));
+      animation: gentleSway 8s ease-in-out infinite alternate;
     }
-    .invitation::before { top: 14px; left: 18px; transform: rotate(-35deg); }
-    .invitation::after { bottom: 12px; right: 18px; transform: rotate(145deg); }
-    .ornament { color: var(--gold); letter-spacing: .45em; font-size: 22px; }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(1.5deg) scale(1.015); }
+    }
+
+    .floral-top-left {
+      top: -6px;
+      left: -6px;
+    }
+
+    .floral-top-right {
+      top: -6px;
+      right: -6px;
+      transform: scaleX(-1);
+      animation: gentleSwayRight 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleSwayRight {
+      0% { transform: scaleX(-1) rotate(0deg) scale(1); }
+      100% { transform: scaleX(-1) rotate(1.5deg) scale(1.015); }
+    }
+
+    .floral-bottom-left {
+      bottom: -6px;
+      left: -6px;
+      transform: scaleY(-1);
+      animation: gentleSwayBottomLeft 8.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleSwayBottomLeft {
+      0% { transform: scaleY(-1) rotate(0deg) scale(1); }
+      100% { transform: scaleY(-1) rotate(1.5deg) scale(1.015); }
+    }
+
+    .floral-bottom-right {
+      bottom: -6px;
+      right: -6px;
+      transform: scale(-1, -1);
+      animation: gentleSwayBottomRight 8.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleSwayBottomRight {
+      0% { transform: scale(-1, -1) rotate(0deg) scale(1); }
+      100% { transform: scale(-1, -1) rotate(1.5deg) scale(1.015); }
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Floral Garland Header Divider */
+    .garland-header {
+      width: min(260px, 75%);
+      margin: 0 auto 12px;
+      display: block;
+    }
+
     .eyebrow {
-      color: var(--maroon); text-transform: uppercase; letter-spacing: .22em;
-      font: 600 11px/1.7 system-ui, sans-serif; margin: 15px 0 10px;
+      color: var(--maroon);
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font: 500 11px/1.8 'Montserrat', system-ui, sans-serif;
+      margin: 8px 0;
     }
+
     h1 {
-      color: var(--maroon); font-size: clamp(42px, 10vw, 76px);
-      line-height: 1.05; font-weight: 500; margin: 8px 0;
+      color: var(--maroon);
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(36px, 8vw, 64px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 16px 0 12px;
+      text-shadow: 0 2px 12px rgba(181, 138, 67, 0.22);
     }
-    .amp { color: var(--gold); font-style: italic; font-size: .72em; padding: 0 .08em; }
-    .intro { max-width: 520px; margin: 20px auto; color: var(--muted); font-size: 17px; }
-    .rule { width: 110px; height: 1px; background: var(--gold); margin: 25px auto; }
-    .date { color: var(--maroon); font-size: clamp(24px, 5vw, 36px); margin: 4px 0; }
-    .weekday { color: var(--gold); font: 600 12px system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; }
-    .time { font: 600 15px system-ui, sans-serif; color: var(--deep); margin: 8px 0 0; }
-    .venue { font-size: 24px; color: var(--maroon); margin: 6px 0 0; }
-    .venue-sub { color: var(--muted); font-size: 15px; margin: 0 auto; max-width: 520px; }
-    .countdown-section { margin: 32px auto 25px; max-width: 590px; }
-    .countdown-title { font: 600 11px system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+
+    .amp {
+      display: inline-block;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.72em;
+      padding: 0 0.14em;
+      vertical-align: middle;
+    }
+
+    .intro {
+      max-width: 500px;
+      margin: 16px auto 22px;
+      color: var(--muted);
+      font-size: clamp(18px, 3vw, 20px);
+      font-style: italic;
+    }
+
+    /* Botanical Divider */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 26px auto;
+      max-width: 340px;
+    }
+
+    .floral-divider::before,
+    .floral-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .weekday {
+      color: var(--gold);
+      font: 600 12px 'Montserrat', system-ui, sans-serif;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .date {
+      color: var(--maroon);
+      font-size: clamp(28px, 5.5vw, 42px);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin: 2px 0;
+    }
+
+    .time {
+      font: 500 14px 'Montserrat', system-ui, sans-serif;
+      color: var(--deep);
+      margin: 8px 0 0;
+      letter-spacing: 0.04em;
+    }
+
+    .venue {
+      font-size: clamp(26px, 4.5vw, 32px);
+      font-weight: 600;
+      color: var(--maroon);
+      margin: 4px 0 2px;
+    }
+
+    .venue-sub {
+      color: var(--muted);
+      font-size: clamp(16px, 3vw, 18px);
+      margin: 0 auto;
+      max-width: 520px;
+    }
+
+    /* Countdown Section */
+    .countdown-section {
+      margin: 34px auto 28px;
+      max-width: 560px;
+    }
+
+    .countdown-title {
+      font: 600 11px 'Montserrat', system-ui, sans-serif;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
     .unit {
-      background: rgba(232,212,164,.25); border: 1px solid rgba(181,138,67,.48);
-      border-radius: 10px; padding: 12px 4px 9px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.9) 0%, rgba(232, 212, 164, 0.22) 100%);
+      border: 1px solid rgba(181, 138, 67, 0.45);
+      border-radius: 14px;
+      padding: 14px 6px 11px;
+      box-shadow: 0 6px 16px rgba(66, 21, 29, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .number { display: block; font-size: clamp(25px, 6vw, 38px); color: var(--maroon); line-height: 1.15; font-variant-numeric: tabular-nums; }
-    .label { display: block; margin-top: 6px; font: 600 9px system-ui, sans-serif; color: var(--muted); letter-spacing: .13em; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+
+    .unit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(181, 138, 67, 0.15);
+    }
+
+    .number {
+      display: block;
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .label {
+      display: block;
+      margin-top: 6px;
+      font: 600 9px 'Montserrat', system-ui, sans-serif;
+      color: var(--muted);
+      letter-spacing: 0.16em;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
     .button {
-      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-      min-height: 48px; padding: 12px 20px; border-radius: 999px;
-      text-decoration: none; font: 600 13px system-ui, sans-serif;
-      transition: transform .15s ease, background .15s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font: 500 13px 'Montserrat', system-ui, sans-serif;
+      letter-spacing: 0.05em;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .button:hover { transform: translateY(-2px); }
-    .primary { color: #fffaf0; background: var(--maroon); border: 1px solid var(--maroon); }
-    .secondary { color: var(--maroon); background: transparent; border: 1px solid var(--gold); }
-    .footer { margin-top: 30px; color: var(--muted); font-size: 14px; }
-    .footer strong { color: var(--maroon); font-weight: 500; }
-    .tiny { margin-top: 24px; font: 11px system-ui, sans-serif; color: #9a887a; }
-    @media (max-width: 380px) {
-      .page { width: min(100% - 14px, 900px); margin: 10px auto; }
-      .invitation { padding-left: 14px; padding-right: 14px; }
-      .countdown { gap: 5px; }
-      .unit { padding: 10px 2px 8px; }
-      .label { letter-spacing: .07em; font-size: 8px; }
-      .button { width: 100%; }
+
+    .button:hover {
+      transform: translateY(-2px);
     }
+
+    .primary {
+      color: #fffaf0;
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--deep) 100%);
+      border: 1px solid var(--maroon);
+      box-shadow: 0 6px 18px rgba(107, 31, 43, 0.25);
+    }
+
+    .primary:hover {
+      background: linear-gradient(135deg, var(--maroon-light) 0%, var(--maroon) 100%);
+      box-shadow: 0 8px 22px rgba(107, 31, 43, 0.32);
+    }
+
+    .secondary {
+      color: var(--maroon);
+      background: rgba(255, 253, 248, 0.8);
+      border: 1px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(181, 138, 67, 0.1);
+    }
+
+    .secondary:hover {
+      background: rgba(232, 212, 164, 0.28);
+      border-color: var(--maroon);
+    }
+
+    .footer {
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .footer strong {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--maroon);
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(16px, 3.5vw, 20px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .tiny {
+      margin-top: 20px;
+      font: 500 11px 'Montserrat', system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      color: #9a887a;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        width: min(100% - 16px, 860px);
+        margin: 12px auto;
+      }
+      .invitation {
+        padding: 58px 16px 52px;
+        border-radius: 18px;
+      }
+      .floral-corner {
+        width: 125px;
+        height: 125px;
+      }
+      .countdown {
+        gap: 6px;
+      }
+      .unit {
+        padding: 10px 2px 8px;
+      }
+      .label {
+        letter-spacing: 0.08em;
+        font-size: 8px;
+      }
+      .button {
+        width: 100%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      #petal-canvas {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Subtle Falling Rose & Marigold Petals -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Reusable Botanical Corner SVG Definition -->
+  <svg style="display: none;" aria-hidden="true">
+    <defs>
+      <g id="botanical-corner">
+        <!-- Delicate Golden Stem Arcs -->
+        <path d="M 12 215 Q 25 110 110 38 Q 165 15 220 12" fill="none" stroke="#b58a43" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+        <path d="M 28 195 Q 48 118 118 58 Q 160 35 198 28" fill="none" stroke="#6c7d5e" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+        
+        <!-- Eucalyptus & Olive Leaves -->
+        <path d="M 24 175 C 8 165, 6 148, 22 142 C 32 152, 32 165, 24 175 Z" fill="#6c7d5e" opacity="0.85"/>
+        <path d="M 35 152 C 52 156, 62 145, 55 132 C 42 132, 35 142, 35 152 Z" fill="#829472" opacity="0.85"/>
+        <path d="M 48 122 C 32 110, 32 92, 48 86 C 58 96, 56 112, 48 122 Z" fill="#5a6b4d" opacity="0.85"/>
+        <path d="M 88 68 C 75 50, 82 34, 98 35 C 102 48, 96 60, 88 68 Z" fill="#6c7d5e" opacity="0.85"/>
+        <path d="M 118 52 C 125 68, 142 70, 148 56 C 138 46, 126 46, 118 52 Z" fill="#829472" opacity="0.85"/>
+        <path d="M 155 32 C 148 16, 162 6, 175 14 C 174 26, 164 32, 155 32 Z" fill="#5a6b4d" opacity="0.85"/>
+        <path d="M 185 22 C 192 34, 206 34, 212 22 C 202 15, 192 16, 185 22 Z" fill="#829472" opacity="0.8"/>
+
+        <!-- Golden Berry Sprigs -->
+        <circle cx="18" cy="198" r="3" fill="#d4af37"/>
+        <circle cx="14" cy="188" r="2.5" fill="#b58a43"/>
+        <circle cx="205" cy="14" r="3" fill="#d4af37"/>
+        <circle cx="195" cy="10" r="2.2" fill="#b58a43"/>
+
+        <!-- Secondary Blush Peony (Top Right of Corner) -->
+        <g transform="translate(122, 34)">
+          <circle cx="0" cy="0" r="20" fill="#f2d2cf" opacity="0.9"/>
+          <path d="M -16 -6 C -18 -20, 0 -24, 12 -14 C 22 -4, 16 14, 2 16 C -12 18, -20 6, -16 -6 Z" fill="#e6b3ae"/>
+          <path d="M -10 -4 C -10 -14, 4 -15, 10 -6 C 14 2, 8 12, -2 11 C -10 10, -12 2, -10 -4 Z" fill="#d48c87"/>
+          <circle cx="0" cy="0" r="5" fill="#b58a43"/>
+          <circle cx="-2" cy="-2" r="1.5" fill="#fffaf0"/>
+          <circle cx="2" cy="1" r="1.5" fill="#fffaf0"/>
+        </g>
+
+        <!-- Secondary Marigold / Gold Bloom (Bottom Left of Corner) -->
+        <g transform="translate(36, 128)">
+          <circle cx="0" cy="0" r="18" fill="#f3d699" opacity="0.9"/>
+          <path d="M -14 -4 C -14 -16, 2 -18, 11 -9 C 18 -1, 12 13, 0 14 C -11 14, -16 5, -14 -4 Z" fill="#e5b963"/>
+          <path d="M -8 -2 C -8 -10, 4 -11, 8 -4 C 11 2, 5 9, -2 8 C -8 7, -9 2, -8 -2 Z" fill="#c99538"/>
+          <circle cx="0" cy="0" r="4" fill="#6b1f2b"/>
+        </g>
+
+        <!-- Primary Royal Crimson Rose (Centerpiece of Corner) -->
+        <g transform="translate(68, 72)">
+          <!-- Outer Petals -->
+          <path d="M -28 -10 C -34 -32, -4 -40, 16 -26 C 36 -12, 32 18, 12 28 C -8 36, -32 22, -28 -10 Z" fill="#8f2d3c"/>
+          <path d="M -22 -16 C -12 -32, 16 -30, 24 -12 C 32 6, 16 26, -4 24 C -22 22, -30 2, -22 -16 Z" fill="#782230"/>
+          <!-- Mid Petals -->
+          <path d="M -16 -8 C -18 -22, 2 -26, 14 -14 C 24 -4, 16 14, 2 16 C -12 18, -18 4, -16 -8 Z" fill="#a33848"/>
+          <path d="M -11 -10 C -4 -20, 12 -16, 15 -4 C 18 8, 6 16, -5 12 C -14 8, -15 -2, -11 -10 Z" fill="#6b1f2b"/>
+          <!-- Inner Rose Swirl -->
+          <path d="M -6 -4 C -6 -11, 5 -12, 8 -4 C 11 3, 3 9, -3 6 C -8 4, -7 -1, -6 -4 Z" fill="#bd4b5c"/>
+          <circle cx="0" cy="0" r="3.5" fill="#e8d4a4"/>
+        </g>
+
+        <!-- Small Accent Blossoms -->
+        <g transform="translate(96, 96)">
+          <circle cx="0" cy="0" r="8" fill="#f7e6e4"/>
+          <circle cx="0" cy="0" r="4" fill="#e6b3ae"/>
+          <circle cx="0" cy="0" r="1.8" fill="#b58a43"/>
+        </g>
+        <g transform="translate(94, 48)">
+          <circle cx="0" cy="0" r="7" fill="#fffdf8" stroke="#e8d4a4" stroke-width="1"/>
+          <circle cx="0" cy="0" r="2.2" fill="#d4af37"/>
+        </g>
+      </g>
+
+      <!-- Small Floral Sprig for Dividers -->
+      <g id="floral-sprig">
+        <path d="M -22 0 Q -10 -6 0 0 Q 10 -6 22 0" fill="none" stroke="#b58a43" stroke-width="1.2"/>
+        <path d="M -16 0 C -12 -6, -6 -6, -4 0 C -6 5, -12 5, -16 0 Z" fill="#6c7d5e"/>
+        <path d="M 16 0 C 12 -6, 6 -6, 4 0 C 6 5, 12 5, 16 0 Z" fill="#6c7d5e"/>
+        <circle cx="0" cy="0" r="5.5" fill="#8f2d3c"/>
+        <circle cx="0" cy="0" r="2.2" fill="#e8d4a4"/>
+      </g>
+    </defs>
+  </svg>
+
   <main class="page">
     <article class="invitation" aria-labelledby="couple-names">
-      <div class="ornament" aria-hidden="true">✦ ❀ ✦</div>
-      <p class="eyebrow">With the blessings of our families</p>
-      <p class="eyebrow">Joyfully invite you to celebrate the wedding of</p>
-      <h1 id="couple-names">Amulya <span class="amp">&</span><br>Goutham</h1>
-      <p class="intro">Two hearts, one beautiful journey. Your presence and blessings will make our special day even more memorable.</p>
-      <div class="rule"></div>
-      <p class="weekday">Tuesday</p>
-      <p class="date">26 January 2027</p>
-      <p class="time">Wedding muhurtham: 9:30 AM – 10:30 AM</p>
-      <div class="rule"></div>
-      <p class="eyebrow">Venue</p>
-      <p class="venue">“Rohini”</p>
-      <p class="venue-sub">Paramekkavu Convention Centre</p>
-      <section class="countdown-section" aria-label="Countdown to the wedding">
-        <p class="countdown-title" id="countdown-heading">Counting down to our special day</p>
-        <div class="countdown" aria-labelledby="countdown-heading" aria-live="off">
-          <div class="unit"><span class="number" id="days">--</span><span class="label">DAYS</span></div>
-          <div class="unit"><span class="number" id="hours">--</span><span class="label">HOURS</span></div>
-          <div class="unit"><span class="number" id="minutes">--</span><span class="label">MINUTES</span></div>
-          <div class="unit"><span class="number" id="seconds">--</span><span class="label">SECONDS</span></div>
+      <!-- Four Botanical Corner Arrangements -->
+      <svg class="floral-corner floral-top-left" viewBox="0 0 230 230" aria-hidden="true">
+        <use href="#botanical-corner"/>
+      </svg>
+      <svg class="floral-corner floral-top-right" viewBox="0 0 230 230" aria-hidden="true">
+        <use href="#botanical-corner"/>
+      </svg>
+      <svg class="floral-corner floral-bottom-left" viewBox="0 0 230 230" aria-hidden="true">
+        <use href="#botanical-corner"/>
+      </svg>
+      <svg class="floral-corner floral-bottom-right" viewBox="0 0 230 230" aria-hidden="true">
+        <use href="#botanical-corner"/>
+      </svg>
+
+      <div class="content-wrapper">
+        <!-- Top Floral Crest -->
+        <svg class="garland-header" viewBox="0 0 260 44" aria-hidden="true">
+          <path d="M 20 26 Q 75 10 130 24 Q 185 10 240 26" fill="none" stroke="#b58a43" stroke-width="1.2" opacity="0.8"/>
+          <path d="M 65 21 C 58 12, 46 13, 45 22 C 53 26, 61 25, 65 21 Z" fill="#6c7d5e"/>
+          <path d="M 195 21 C 202 12, 214 13, 215 22 C 207 26, 199 25, 195 21 Z" fill="#6c7d5e"/>
+          <path d="M 102 22 C 96 14, 86 15, 86 23 C 92 26, 98 25, 102 22 Z" fill="#829472"/>
+          <path d="M 158 22 C 164 14, 174 15, 174 23 C 168 26, 162 25, 158 22 Z" fill="#829472"/>
+          <!-- Center Rose Trio -->
+          <circle cx="114" cy="22" r="6.5" fill="#e6b3ae"/>
+          <circle cx="114" cy="22" r="2.5" fill="#b58a43"/>
+          <circle cx="146" cy="22" r="6.5" fill="#e6b3ae"/>
+          <circle cx="146" cy="22" r="2.5" fill="#b58a43"/>
+          <circle cx="130" cy="21" r="9.5" fill="#8f2d3c"/>
+          <circle cx="130" cy="21" r="5" fill="#6b1f2b"/>
+          <circle cx="130" cy="21" r="2.2" fill="#e8d4a4"/>
+        </svg>
+
+        <p class="eyebrow">With the blessings of our families</p>
+        <p class="eyebrow">Joyfully invite you to celebrate the wedding of</p>
+        
+        <h1 id="couple-names">Amulya <span class="amp">&amp;</span><br>Goutham</h1>
+        
+        <p class="intro">Two hearts, one beautiful journey. Your presence and blessings will make our special day even more memorable.</p>
+        
+        <div class="floral-divider" aria-hidden="true">
+          <svg width="52" height="16" viewBox="-26 -8 52 16">
+            <use href="#floral-sprig"/>
+          </svg>
         </div>
-      </section>
-      <div class="actions">
-        <a class="button primary" href="https://www.google.com/maps/place/Paramekkavu+Convention+Centre/@10.5240715,76.2154434,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba7ef0013740c25:0x20b6bde57f222939!8m2!3d10.5240662!4d76.2180183!16s%2Fg%2F11zxkqj3tb?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">⌖</span> View on Google Maps
-        </a>
-        <a class="button secondary" id="calendar-link" href="#">Add to Calendar</a>
+
+        <p class="weekday">Tuesday</p>
+        <p class="date">26 January 2027</p>
+        <p class="time">Wedding muhurtham: 9:30 AM – 10:30 AM</p>
+        
+        <div class="floral-divider" aria-hidden="true">
+          <svg width="52" height="16" viewBox="-26 -8 52 16">
+            <use href="#floral-sprig"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow">Venue</p>
+        <p class="venue">“Rohini”</p>
+        <p class="venue-sub">Paramekkavu Convention Centre</p>
+        <p class="venue-sub">Thrissur</p>
+
+        <section class="countdown-section" aria-label="Countdown to the wedding">
+          <p class="countdown-title" id="countdown-heading">Counting down to our special day</p>
+          <div class="countdown" aria-labelledby="countdown-heading" aria-live="off">
+            <div class="unit"><span class="number" id="days">--</span><span class="label">DAYS</span></div>
+            <div class="unit"><span class="number" id="hours">--</span><span class="label">HOURS</span></div>
+            <div class="unit"><span class="number" id="minutes">--</span><span class="label">MINUTES</span></div>
+            <div class="unit"><span class="number" id="seconds">--</span><span class="label">SECONDS</span></div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <a class="button primary" href="https://www.google.com/maps/place/Paramekkavu+Convention+Centre/@10.5240715,76.2154434,17z/data=!3m1!4b1!4m6!3m5!1s0x3ba7ef0013740c25:0x20b6bde57f222939!8m2!3d10.5240662!4d76.2180183!16s%2Fg%2F11zxkqj3tb?entry=ttu&amp;g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            View on Google Maps
+          </a>
+          <a class="button secondary" id="calendar-link" href="#">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Add to Calendar
+          </a>
+        </div>
+
+        <p class="footer">We look forward to celebrating this new beginning with you.<br><strong>With love, Amulya &amp; Goutham</strong></p>
+        
+        <div class="floral-divider" style="margin: 18px auto 12px; max-width: 220px;" aria-hidden="true">
+          <svg width="44" height="14" viewBox="-26 -8 52 16">
+            <use href="#floral-sprig"/>
+          </svg>
+        </div>
+
+        <p class="tiny">Made with love · Please join us and bless the couple</p>
       </div>
-      <p class="footer">We look forward to celebrating this new beginning with you.<br><strong>With love, Amulya & Goutham</strong></p>
-      <div class="ornament" aria-hidden="true">❧</div>
-      <p class="tiny">Made with love · Please join us and bless the couple</p>
     </article>
   </main>
+
   <script>
     // Wedding time is interpreted in India Standard Time (Asia/Kolkata, UTC+05:30).
     // Countdown targets 9:30 AM IST, the beginning of the stated muhurtham window.
@@ -155,6 +627,7 @@
       seconds: document.getElementById("seconds")
     };
     const pad = n => String(n).padStart(2, "0");
+
     function updateCountdown() {
       const remaining = weddingStart - Date.now();
       if (remaining <= 0) {
@@ -177,15 +650,95 @@
     // Calendar event uses the full 9:30–10:30 AM IST time window.
     const eventStart = "20270126T040000Z"; // 09:30 IST
     const eventEnd = "20270126T050000Z";   // 10:30 IST
-    const title = "Wedding of Amulya & Goutham";
-    const details = "Wedding muhurtham: 9:30 AM–10:30 AM IST at “Rohini”, Paramekkavu Convention Centre.";
-    const location = "Rohini, Paramekkavu Convention Centre";
+    const eventTitle = "Wedding of Amulya & Goutham";
+    const eventDetails = "Wedding muhurtham: 9:30 AM–10:30 AM IST at “Rohini”, Paramekkavu Convention Centre, Thrissur.";
+    const eventLocation = "Rohini, Paramekkavu Convention Centre, Thrissur";
     const calendarUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-      + "&text=" + encodeURIComponent(title)
+      + "&text=" + encodeURIComponent(eventTitle)
       + "&dates=" + eventStart + "/" + eventEnd
-      + "&details=" + encodeURIComponent(details)
-      + "&location=" + encodeURIComponent(location);
+      + "&details=" + encodeURIComponent(eventDetails)
+      + "&location=" + encodeURIComponent(eventLocation);
     document.getElementById("calendar-link").href = calendarUrl;
+
+    // Gentle Floating Rose & Gold Petals Effect
+    (function initPetals() {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return;
+
+      const canvas = document.getElementById('petal-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const petalColors = [
+        'rgba(230, 179, 174, 0.55)', // Soft Blush Rose
+        'rgba(143, 45, 60, 0.25)',   // Sheer Maroon
+        'rgba(232, 212, 164, 0.6)',  // Warm Gold / Marigold
+        'rgba(247, 230, 228, 0.7)'   // Pale Ivory Pink
+      ];
+
+      const petalCount = Math.min(22, Math.floor(width / 55));
+      const petals = [];
+
+      for (let i = 0; i < petalCount; i++) {
+        petals.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: Math.random() * 6 + 5,
+          speedY: Math.random() * 0.7 + 0.35,
+          speedX: Math.random() * 0.6 - 0.3,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          swayOffset: Math.random() * Math.PI * 2,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)]
+        });
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        // Organic rose petal teardrop shape
+        ctx.moveTo(0, -p.size);
+        ctx.bezierCurveTo(p.size, -p.size * 0.6, p.size * 0.8, p.size * 0.8, 0, p.size);
+        ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.8, -p.size, -p.size * 0.6, 0, -p.size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let tick = 0;
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        tick += 0.015;
+
+        for (const p of petals) {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(tick + p.swayOffset) * 0.35;
+          p.angle += p.spin;
+
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 20) p.x = -20;
+          if (p.x < -20) p.x = width + 20;
+
+          drawPetal(p);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
   </script>
 </body>
 </html>
